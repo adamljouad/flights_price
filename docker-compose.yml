@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: flight_price_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: flight_admin
+      POSTGRES_PASSWORD: flight_pw_2026
+      POSTGRES_DB: flight_price_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - flight_pg_data:/var/lib/postgresql/data
+
+volumes:
+  flight_pg_data:
